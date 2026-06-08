@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inventory & E-commerce Management System Diary</title>
+  <meta
+    name="description"
+    content="GitHub Pages index for daily diaries, weekly summaries, and PDF reports for the Inventory & E-commerce Management System project."
+  />
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --bg-strong: #e7dcc9;
+      --panel: rgba(255, 252, 247, 0.92);
+      --panel-strong: #fffaf1;
+      --ink: #1d2a24;
+      --muted: #66756d;
+      --accent: #b3541e;
+      --accent-deep: #7e3512;
+      --line: rgba(29, 42, 36, 0.12);
+      --shadow: 0 18px 50px rgba(72, 52, 25, 0.14);
+      --radius: 22px;
+      --max-width: 1240px;
+      font-family: Georgia, "Times New Roman", serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(179, 84, 30, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(67, 120, 90, 0.18), transparent 24%),
+        linear-gradient(180deg, #fcf8f1 0%, var(--bg) 45%, #efe5d4 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 30px;
+      padding: 28px;
+      background:
+        linear-gradient(135deg, rgba(255, 250, 241, 0.96), rgba(247, 239, 226, 0.88)),
+        url("background.jpg") center/cover no-repeat;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, rgba(255, 250, 241, 0.96), rgba(255, 250, 241, 0.82));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(126, 53, 18, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 250, 241, 0.9);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+    }
+     
+    .college-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .college-logo {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      background: white;
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .college-details h2 {
+      margin: 0;
+      color: #b00020;
+      font-size: 1.6rem;
+    }
+
+    .college-details p {
+      margin: 4px 0;
+      color: var(--muted);
+    }
+
+    .student-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(179,84,30,0.12);
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+
+    .student-card {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,250,241,0.92);
+      border: 1px solid rgba(29,42,36,0.08);
+    }
+
+    .student-card h3 {
+      margin-top: 0;
+      color: var(--accent-deep);
+    }
+
+    .hero h1 {
+      margin: 16px 0 12px;
+      max-width: 10ch;
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy {
+      max-width: 64ch;
+      font-size: 1.06rem;
+      line-height: 1.7;
+      color: #304038;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: #fff9f4;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      box-shadow: 0 14px 24px rgba(179, 84, 30, 0.25);
+    }
+
+    .btn-secondary {
+      color: var(--ink);
+      background: rgba(255, 250, 241, 0.84);
+      border-color: rgba(29, 42, 36, 0.14);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(29, 42, 36, 0.14);
+      color: var(--muted);
+    }
+
+    .hero-aside {
+      display: grid;
+      gap: 14px;
+    }
+
+    .meta-card,
+    .panel {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .meta-card {
+      padding: 18px;
+    }
+
+    .meta-card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .meta-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 250, 241, 0.82);
+      border: 1px solid rgba(29, 42, 36, 0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.65rem;
+      line-height: 1;
+      color: var(--accent-deep);
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .sidebar,
+    .content {
+      padding: 18px;
+    }
+
+    .panel h2,
+    .panel h3 {
+      margin-top: 0;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .search {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .search:focus-visible,
+    .filter-btn:focus-visible,
+    .tab:focus-visible,
+    .card button:focus-visible,
+    .card a:focus-visible,
+    .btn:focus-visible {
+      outline: 3px solid rgba(179, 84, 30, 0.22);
+      outline-offset: 2px;
+    }
+
+    .filter-block {
+      margin-top: 18px;
+    }
+
+    .filter-block h3 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+    }
+
+    .filter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn,
+    .tab {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 241, 0.85);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .tab.active {
+      color: #fff9f4;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      box-shadow: 0 10px 18px rgba(179, 84, 30, 0.18);
+    }
+
+    .legend {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(231, 220, 201, 0.45);
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.93rem;
+    }
+
+    .content-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .content-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .summary-banner {
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(179, 84, 30, 0.1), rgba(67, 120, 90, 0.08));
+      border: 1px solid rgba(29, 42, 36, 0.08);
+    }
+
+    .summary-banner strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 220px;
+      padding: 16px;
+      border: 1px solid rgba(29, 42, 36, 0.1);
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 252, 247, 0.96), rgba(248, 240, 228, 0.84));
+      box-shadow: 0 12px 24px rgba(72, 52, 25, 0.08);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 30px rgba(72, 52, 25, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .pill {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(126, 53, 18, 0.09);
+      color: var(--accent-deep);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+
+    .card code {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(29, 42, 36, 0.06);
+      color: var(--ink);
+      font-size: 0.8rem;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .card-actions .btn {
+      min-height: 40px;
+      font-size: 0.9rem;
+    }
+
+    .empty {
+      display: none;
+      padding: 40px 20px;
+      border-radius: 18px;
+      border: 1px dashed rgba(29, 42, 36, 0.18);
+      color: var(--muted);
+      text-align: center;
+      background: rgba(255, 250, 241, 0.72);
+    }
+
+    .status {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 250, 241, 0.8);
+      color: var(--muted);
+      border: 1px solid rgba(29, 42, 36, 0.08);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(23, 20, 16, 0.58);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .viewer {
+      width: min(1120px, 100%);
+      height: min(88vh, 900px);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: var(--panel-strong);
+      box-shadow: 0 26px 70px rgba(23, 20, 16, 0.26);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewer-top {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(29, 42, 36, 0.08);
+      background: rgba(255, 250, 241, 0.96);
+    }
+
+    .viewer-top strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .viewer-top span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .viewer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .viewer-body {
+      flex: 1;
+      overflow: auto;
+      background: #fffdf9;
+    }
+
+    .viewer-body iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+
+    .markdown-body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 26px 22px 34px;
+      color: #24312b;
+      line-height: 1.75;
+    }
+
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3 {
+      line-height: 1.2;
+      color: #15211d;
+    }
+
+    .markdown-body h1 {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    .markdown-body h2 {
+      margin-top: 1.7rem;
+      font-size: 1.2rem;
+      border-top: 1px solid rgba(29, 42, 36, 0.08);
+      padding-top: 1rem;
+    }
+
+    .markdown-body ul {
+      padding-left: 1.2rem;
+    }
+
+    .markdown-body li {
+      margin-bottom: 0.45rem;
+    }
+
+    .markdown-body code {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(29, 42, 36, 0.06);
+      font-size: 0.92em;
+    }
+
+    footer {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      color: var(--muted);
+      text-align: center;
+      background: rgba(255, 250, 241, 0.76);
+      border: 1px solid rgba(29, 42, 36, 0.08);
+    }
+
+    @media (max-width: 980px) {
+      .hero-inner,
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .hero,
+      .sidebar,
+      .content {
+        padding: 16px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .viewer {
+        height: 92vh;
+      }
+
+      .viewer-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="college-header">
+
+  <img
+    src="logo.jpeg"
+    alt="Guru Nanak Dev Engineering College"
+    class="college-logo"
+  >
+
+  <div class="college-details">
+
+    <h2>GURU NANAK DEV ENGINEERING COLLEGE</h2>
+
+    <p>Department of Computer Science Engineering</p>
+
+    <span class="student-badge">
+      Industrial Training / Major Project
+    </span>
+
+  </div>
+
+</div>
+
+<div class="eyebrow">
+  Inventory & E-Commerce Management System
+</div>
+
+<h1 id="projectTitle">
+  Loading project...
+</h1>
+          <p class="hero-copy" id="projectIntro">
+            This GitHub Pages view gathers daily work logs, weekly summaries, and PDF reports into one searchable place.
+          </p>
+          <div class="hero-actions">
+            <button id="openLatestPdf" class="btn btn-primary" type="button">Open latest PDF</button>
+            <a class="btn btn-secondary" href="IMPLEMENTATION_REPORT.md" target="_blank" rel="noopener">Read implementation report</a>
+            <a class="btn btn-ghost" href="generation-manifest.json" target="_blank" rel="noopener">View manifest</a>
+          </div>
+        </div>
+
+        <aside class="hero-aside">
+          <div class="meta-card">
+            <h2>Project overview</h2>
+            <p id="projectMeta">
+              The page will load generated counts, dates, and artifacts from the manifest file.
+            </p>
+            <div class="stat-grid">
+              <div class="stat">
+                <strong id="dailyCount">0</strong>
+                <span>Daily diaries</span>
+              </div>
+              <div class="stat">
+                <strong id="weeklyCount">0</strong>
+                <span>Weekly summaries</span>
+              </div>
+              <div class="stat">
+                <strong id="pdfCount">0</strong>
+                <span>Weekly PDFs</span>
+              </div>
+              <div class="stat">
+                <strong id="phaseCount">0</strong>
+                <span>Delivery phases</span>
+              </div>
+            </div>
+          </div>
+            <div class="meta-card student-card">
+
+  <h3>Student Information</h3>
+
+  <p>
+    <strong>Name:</strong> Navjot Singh Bhullar
+    <br><br>
+
+    <strong>URN:</strong> 2203511
+    <br><br>
+
+    <strong>Branch:</strong> Computer Science Engineering (CSE)
+    <br><br>
+
+    <strong>College:</strong>
+    Guru Nanak Dev Engineering College
+    <br><br>
+
+    <strong>Project:</strong>
+    Inventory & E-Commerce Management System
+  </p>
+
+</div>
+          <div class="meta-card">
+            <h2>Why this structure works</h2>
+            <p>
+              In simple terms, one manifest file tells the page what to show. In professional software terms, that is a
+              metadata-driven UI, which is easier to maintain than hardcoding hundreds of links in HTML.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="panel sidebar">
+        <h2>Browse artifacts</h2>
+        <input id="search" class="search" type="search" placeholder="Search by week, date, file, or label" aria-label="Search files" />
+
+        <div class="filter-block">
+          <h3>Artifact type</h3>
+          <div class="tabs" id="typeTabs">
+            <button class="tab active" type="button" data-type="all">All</button>
+            <button class="tab" type="button" data-type="daily">Daily diary</button>
+            <button class="tab" type="button" data-type="summary">Weekly summary</button>
+            <button class="tab" type="button" data-type="pdf">Weekly PDF</button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <h3>Project phase</h3>
+          <div class="filter-list" id="phaseFilters">
+            <button class="filter-btn active" type="button" data-phase="all">All phases</button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <h3>Quick views</h3>
+          <div class="filter-list">
+            <button id="showLatestItems" class="filter-btn" type="button">Latest items</button>
+            <button id="showWeekOne" class="filter-btn" type="button">Week 01</button>
+            <button id="clearFilters" class="filter-btn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="legend">
+          <strong>Developer note</strong><br />
+          Daily diaries are individual work logs. Weekly summaries compress the main outcomes. Weekly PDFs are the polished
+          export format meant for submission and presentation.
+        </div>
+      </aside>
+
+      <main class="panel content">
+        <div class="content-head">
+          <div>
+            <h2 style="margin-bottom: 6px;">Generated deliverables</h2>
+            <p id="resultsMeta">Loading generated files from the manifest...</p>
+          </div>
+          <div class="tabs" id="sortTabs">
+            <button class="tab active" type="button" data-sort="desc">Newest first</button>
+            <button class="tab" type="button" data-sort="asc">Oldest first</button>
+          </div>
+        </div>
+
+        <div class="summary-banner">
+          <strong>Delivery timeline</strong>
+          <span id="timelineText">Preparing timeline...</span>
+        </div>
+
+        <div id="status" class="status">Loading project manifest...</div>
+        <div id="grid" class="grid" hidden></div>
+        <div id="empty" class="empty">No items matched the current filters.</div>
+      </main>
+    </div>
+
+    <footer>
+
+  <strong>
+    Inventory & E-Commerce Management System
+  </strong>
+
+  <br><br>
+
+  Guru Nanak Dev Engineering College
+
+  <br>
+
+  Computer Science Engineering Department
+
+  <br><br>
+
+  Student: Navjot Singh Bhullar
+
+  <br>
+
+  URN: 2203511
+
+  <br>
+
+  Branch: CSE
+
+  <br><br>
+
+  Industrial Training / Major Project Documentation
+
+</footer>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="viewer" role="document">
+      <div class="viewer-top">
+        <div>
+          <strong id="modalTitle">Preview</strong>
+          <span id="modalMeta">Select an item to preview it here.</span>
+        </div>
+        <div class="viewer-actions">
+          <a id="openRaw" class="btn btn-secondary" href="#" target="_blank" rel="noopener">Open file</a>
+          <a id="downloadLink" class="btn btn-ghost" href="#" download>Download</a>
+          <button id="closeModal" class="btn btn-primary" type="button">Close</button>
+        </div>
+      </div>
+      <div id="viewerBody" class="viewer-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      manifest: null,
+      items: [],
+      filtered: [],
+      activeType: "all",
+      activePhase: "all",
+      sortOrder: "desc",
+      latestOnly: false,
+      search: "",
+    };
+
+    const grid = document.getElementById("grid");
+    const empty = document.getElementById("empty");
+    const statusBox = document.getElementById("status");
+    const resultsMeta = document.getElementById("resultsMeta");
+    const timelineText = document.getElementById("timelineText");
+    const phaseFilters = document.getElementById("phaseFilters");
+    const searchInput = document.getElementById("search");
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const viewerBody = document.getElementById("viewerBody");
+    const openRaw = document.getElementById("openRaw");
+    const downloadLink = document.getElementById("downloadLink");
+
+    init();
+
+    async function init() {
+      bindUi();
+      try {
+        const manifest = await loadManifest();
+        hydratePage(manifest);
+        applyFilters();
+      } catch (error) {
+        showLoadError(error);
+      }
+    }
+
+    function bindUi() {
+      searchInput.addEventListener("input", () => {
+        state.search = searchInput.value.trim().toLowerCase();
+        state.latestOnly = false;
+        clearQuickViewSelection();
+        applyFilters();
+      });
+
+      document.querySelectorAll("#typeTabs .tab").forEach((button) => {
+        button.addEventListener("click", () => {
+          setActiveButton("#typeTabs .tab", button);
+          state.activeType = button.dataset.type;
+          state.latestOnly = false;
+          clearQuickViewSelection();
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll("#sortTabs .tab").forEach((button) => {
+        button.addEventListener("click", () => {
+          setActiveButton("#sortTabs .tab", button);
+          state.sortOrder = button.dataset.sort;
+          applyFilters();
+        });
+      });
+
+      document.getElementById("showLatestItems").addEventListener("click", () => {
+        state.latestOnly = true;
+        searchInput.value = "";
+        state.search = "";
+        setQuickViewState("showLatestItems");
+        applyFilters();
+      });
+
+      document.getElementById("showWeekOne").addEventListener("click", () => {
+        state.latestOnly = false;
+        searchInput.value = "week 01";
+        state.search = "week 01";
+        setQuickViewState("showWeekOne");
+        applyFilters();
+      });
+
+      document.getElementById("clearFilters").addEventListener("click", () => {
+        resetAllFilters();
+      });
+
+      document.getElementById("openLatestPdf").addEventListener("click", () => {
+        const latestPdf = [...state.items]
+          .filter((item) => item.type === "pdf")
+          .sort((a, b) => b.dateValue - a.dateValue)[0];
+        if (latestPdf) {
+          openPreview(latestPdf);
+        }
+      });
+
+      document.getElementById("closeModal").addEventListener("click", closeModal);
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal.classList.contains("open")) {
+          closeModal();
+        }
+      });
+    }
+
+    async function loadManifest() {
+      const response = await fetch("generation-manifest.json", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error("Unable to load generation-manifest.json");
+      }
+      return response.json();
+    }
+
+    function hydratePage(manifest) {
+      state.manifest = manifest;
+      state.items = buildItems(manifest);
+
+      document.getElementById("projectTitle").textContent = manifest.project_name;
+      document.getElementById("projectIntro").textContent =
+        "A single GitHub Pages index for browsing all generated daily diaries, weekly summaries, and professional PDF reports.";
+      document.getElementById("projectMeta").textContent =
+        `Date range: ${formatDate(manifest.start_date)} to ${formatDate(manifest.end_date)}. The page is driven by generated metadata, so new exports can be reflected without rewriting the HTML list.`;
+      document.getElementById("dailyCount").textContent = String(manifest.daily_entry_count);
+      document.getElementById("weeklyCount").textContent = String(manifest.weekly_summary_count);
+      document.getElementById("pdfCount").textContent = String(manifest.weekly_pdf_count);
+      document.getElementById("phaseCount").textContent = String(manifest.phases.length);
+      timelineText.textContent =
+        `${formatDate(manifest.start_date)} to ${formatDate(manifest.end_date)} across ${manifest.phases.length} phases, with ${manifest.weekly_summary_count} weekly delivery checkpoints.`;
+
+      renderPhaseFilters(manifest.phases);
+      statusBox.hidden = true;
+      grid.hidden = false;
+    }
+
+    function buildItems(manifest) {
+      const phaseRanges = buildPhaseRanges(manifest);
+      const items = [];
+
+      manifest.daily_files.forEach((file) => {
+        const isoDate = file.split("/").pop().replace(".md", "");
+        const dateValue = new Date(isoDate);
+        const weekNumber = calculateWeekNumber(manifest.start_date, isoDate);
+        items.push({
+          id: `daily-${isoDate}`,
+          type: "daily",
+          title: `Daily Diary - ${formatDate(isoDate)}`,
+          subtitle: `Week ${padWeek(weekNumber)} | ${findPhaseByWeek(phaseRanges, weekNumber)}`,
+          description: "Open the individual day log covering tasks, technologies, issues, solutions, learnings, and time spent.",
+          file,
+          label: "Daily",
+          weekNumber,
+          phase: findPhaseByWeek(phaseRanges, weekNumber),
+          dateValue,
+          searchText: `${file} daily diary ${isoDate} week ${padWeek(weekNumber)} ${findPhaseByWeek(phaseRanges, weekNumber)}`.toLowerCase(),
+        });
+      });
+
+      manifest.summary_files.forEach((file) => {
+        const weekNumber = parseWeekNumber(file);
+        const startDate = addDays(manifest.start_date, (weekNumber - 1) * 7);
+        items.push({
+          id: `summary-${weekNumber}`,
+          type: "summary",
+          title: `Weekly Summary - Week ${padWeek(weekNumber)}`,
+          subtitle: `${formatDate(startDate)} onward | ${findPhaseByWeek(phaseRanges, weekNumber)}`,
+          description: "Open the weekly written summary that consolidates features, fixes, challenges, learnings, and achievements.",
+          file,
+          label: "Summary",
+          weekNumber,
+          phase: findPhaseByWeek(phaseRanges, weekNumber),
+          dateValue: new Date(startDate),
+          searchText: `${file} weekly summary week ${padWeek(weekNumber)} ${findPhaseByWeek(phaseRanges, weekNumber)}`.toLowerCase(),
+        });
+      });
+
+      manifest.weekly_pdf_files.forEach((file) => {
+        const weekNumber = parseWeekNumber(file);
+        const startDate = addDays(manifest.start_date, (weekNumber - 1) * 7);
+        items.push({
+          id: `pdf-${weekNumber}`,
+          type: "pdf",
+          title: `Weekly PDF Report - Week ${padWeek(weekNumber)}`,
+          subtitle: `${formatDate(startDate)} onward | ${findPhaseByWeek(phaseRanges, weekNumber)}`,
+          description: "Preview the polished PDF report with cover page, daily entries, weekly summary, and page numbering.",
+          file,
+          label: "PDF",
+          weekNumber,
+          phase: findPhaseByWeek(phaseRanges, weekNumber),
+          dateValue: new Date(startDate),
+          searchText: `${file} weekly pdf report week ${padWeek(weekNumber)} ${findPhaseByWeek(phaseRanges, weekNumber)}`.toLowerCase(),
+        });
+      });
+
+      return items;
+    }
+
+    function buildPhaseRanges(manifest) {
+      return manifest.phases.map((phase) => ({
+        name: phase.name,
+        weekStart: phase.week_start,
+        weekEnd: phase.week_end,
+      }));
+    }
+
+    function renderPhaseFilters(phases) {
+      phases.forEach((phase) => {
+        const button = document.createElement("button");
+        button.className = "filter-btn";
+        button.type = "button";
+        button.dataset.phase = phase.name;
+        button.textContent = phase.name;
+        button.addEventListener("click", () => {
+          setActiveButton("#phaseFilters .filter-btn", button);
+          state.activePhase = phase.name;
+          state.latestOnly = false;
+          clearQuickViewSelection();
+          applyFilters();
+        });
+        phaseFilters.appendChild(button);
+      });
+
+      phaseFilters.querySelector('[data-phase="all"]').addEventListener("click", () => {
+        setActiveButton("#phaseFilters .filter-btn", phaseFilters.querySelector('[data-phase="all"]'));
+        state.activePhase = "all";
+        state.latestOnly = false;
+        clearQuickViewSelection();
+        applyFilters();
+      });
+    }
+
+    function applyFilters() {
+      let items = [...state.items];
+
+      if (state.activeType !== "all") {
+        items = items.filter((item) => item.type === state.activeType);
+      }
+
+      if (state.activePhase !== "all") {
+        items = items.filter((item) => item.phase === state.activePhase);
+      }
+
+      if (state.search) {
+        items = items.filter((item) => item.searchText.includes(state.search));
+      }
+
+      items.sort((a, b) => {
+        const delta = a.dateValue - b.dateValue;
+        return state.sortOrder === "asc" ? delta : -delta;
+      });
+
+      if (state.latestOnly) {
+        items = items.slice(0, 12);
+      }
+
+      state.filtered = items;
+      renderItems(items);
+      updateResultsMeta(items);
+    }
+
+    function renderItems(items) {
+      grid.innerHTML = "";
+
+      if (!items.length) {
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+
+      items.forEach((item) => {
+        const article = document.createElement("article");
+        article.className = "card";
+        article.innerHTML = `
+          <div class="card-top">
+            <h3>${escapeHtml(item.title)}</h3>
+            <span class="pill">${escapeHtml(item.label)}</span>
+          </div>
+          <p>${escapeHtml(item.subtitle)}</p>
+          <p>${escapeHtml(item.description)}</p>
+          <p><code>${escapeHtml(item.file)}</code></p>
+          <div class="card-actions">
+            <button class="btn btn-primary" type="button">Preview</button>
+            <a class="btn btn-secondary" href="${encodeURI(item.file)}" target="_blank" rel="noopener">Open file</a>
+          </div>
+        `;
+
+        const previewButton = article.querySelector("button");
+        previewButton.addEventListener("click", () => openPreview(item));
+        article.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            openPreview(item);
+          }
+        });
+        article.tabIndex = 0;
+        grid.appendChild(article);
+      });
+    }
+
+    function updateResultsMeta(items) {
+      const typeText = state.activeType === "all" ? "all artifact types" : `${state.activeType} items`;
+      const phaseText = state.activePhase === "all" ? "all phases" : state.activePhase;
+      const quickViewText = state.latestOnly ? " Limited to the latest 12 items." : "";
+      resultsMeta.textContent = `Showing ${items.length} results across ${typeText} in ${phaseText}.${quickViewText}`;
+    }
+
+    async function openPreview(item) {
+      modalTitle.textContent = item.title;
+      modalMeta.textContent = `${item.subtitle} | ${item.file}`;
+      openRaw.href = encodeURI(item.file);
+      downloadLink.href = encodeURI(item.file);
+
+      if (item.type === "pdf") {
+        viewerBody.innerHTML = `<iframe src="${encodeURI(item.file)}" title="${escapeHtml(item.title)}"></iframe>`;
+      } else {
+        viewerBody.innerHTML = `<div class="status">Loading ${escapeHtml(item.label.toLowerCase())} content...</div>`;
+        try {
+          const response = await fetch(item.file, { cache: "no-store" });
+          if (!response.ok) {
+            throw new Error(`Unable to load ${item.file}`);
+          }
+          const markdown = await response.text();
+          viewerBody.innerHTML = `<article class="markdown-body">${renderSimpleMarkdown(markdown)}</article>`;
+        } catch (error) {
+          viewerBody.innerHTML = `
+            <div class="markdown-body">
+              <h1>Preview unavailable</h1>
+              <p>The file could not be loaded in-browser. You can still open it directly using the button above.</p>
+              <p><code>${escapeHtml(String(error.message || error))}</code></p>
+            </div>
+          `;
+        }
+      }
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      viewerBody.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    function renderSimpleMarkdown(markdown) {
+      const lines = markdown.replace(/\r/g, "").split("\n");
+      const html = [];
+      let inList = false;
+      let paragraph = [];
+
+      function flushParagraph() {
+        if (!paragraph.length) {
+          return;
+        }
+        html.push(`<p>${formatInline(paragraph.join(" "))}</p>`);
+        paragraph = [];
+      }
+
+      function closeList() {
+        if (inList) {
+          html.push("</ul>");
+          inList = false;
+        }
+      }
+
+      lines.forEach((line) => {
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          flushParagraph();
+          closeList();
+          return;
+        }
+
+        if (trimmed.startsWith("# ")) {
+          flushParagraph();
+          closeList();
+          html.push(`<h1>${formatInline(trimmed.slice(2))}</h1>`);
+          return;
+        }
+
+        if (trimmed.startsWith("## ")) {
+          flushParagraph();
+          closeList();
+          html.push(`<h2>${formatInline(trimmed.slice(3))}</h2>`);
+          return;
+        }
+
+        if (trimmed.startsWith("### ")) {
+          flushParagraph();
+          closeList();
+          html.push(`<h3>${formatInline(trimmed.slice(4))}</h3>`);
+          return;
+        }
+
+        if (trimmed.startsWith("- ")) {
+          flushParagraph();
+          if (!inList) {
+            html.push("<ul>");
+            inList = true;
+          }
+          html.push(`<li>${formatInline(trimmed.slice(2))}</li>`);
+          return;
+        }
+
+        closeList();
+        paragraph.push(trimmed);
+      });
+
+      flushParagraph();
+      closeList();
+      return html.join("");
+    }
+
+    function formatInline(text) {
+      return escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
+    function showLoadError(error) {
+      statusBox.hidden = false;
+      statusBox.innerHTML = `
+        <strong>Manifest could not be loaded.</strong><br />
+        If you are testing by double-clicking the file locally, browser security may block <code>fetch()</code> on <code>file://</code>.
+        This page is designed for GitHub Pages or a local web server.<br /><br />
+        <code>${escapeHtml(String(error.message || error))}</code>
+      `;
+      resultsMeta.textContent = "The page needs generation-manifest.json to build the index.";
+    }
+
+    function resetAllFilters() {
+      state.activeType = "all";
+      state.activePhase = "all";
+      state.sortOrder = "desc";
+      state.latestOnly = false;
+      state.search = "";
+      searchInput.value = "";
+      setActiveButton("#typeTabs .tab", document.querySelector('#typeTabs [data-type="all"]'));
+      setActiveButton("#sortTabs .tab", document.querySelector('#sortTabs [data-sort="desc"]'));
+      setActiveButton("#phaseFilters .filter-btn", document.querySelector('#phaseFilters [data-phase="all"]'));
+      clearQuickViewSelection();
+      applyFilters();
+    }
+
+    function setQuickViewState(activeId) {
+      ["showLatestItems", "showWeekOne", "clearFilters"].forEach((id) => {
+        const button = document.getElementById(id);
+        button.classList.toggle("active", id === activeId);
+      });
+    }
+
+    function clearQuickViewSelection() {
+      ["showLatestItems", "showWeekOne", "clearFilters"].forEach((id) => {
+        document.getElementById(id).classList.remove("active");
+      });
+    }
+
+    function setActiveButton(selector, activeButton) {
+      document.querySelectorAll(selector).forEach((button) => {
+        button.classList.toggle("active", button === activeButton);
+      });
+    }
+
+    function calculateWeekNumber(startDateIso, currentDateIso) {
+      const start = new Date(startDateIso);
+      const current = new Date(currentDateIso);
+      const msPerDay = 24 * 60 * 60 * 1000;
+      const diffDays = Math.floor((current - start) / msPerDay);
+      return Math.floor(diffDays / 7) + 1;
+    }
+
+    function findPhaseByWeek(phaseRanges, weekNumber) {
+      const match = phaseRanges.find((phase) => weekNumber >= phase.weekStart && weekNumber <= phase.weekEnd);
+      return match ? match.name : "Unknown phase";
+    }
+
+    function parseWeekNumber(filePath) {
+      const match = filePath.match(/Week-(\d+)/i);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function padWeek(weekNumber) {
+      return String(weekNumber).padStart(2, "0");
+    }
+
+    function addDays(startDateIso, dayCount) {
+      const date = new Date(startDateIso);
+      date.setDate(date.getDate() + dayCount);
+      return date.toISOString().slice(0, 10);
+    }
+
+    function formatDate(dateLike) {
+      return new Date(dateLike).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      }[character]));
+    }
+  </script>
+</body>
+</html>

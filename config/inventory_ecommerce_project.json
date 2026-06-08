@@ -1,0 +1,82 @@
+{
+  "project_name": "Inventory & E-commerce Management System",
+  "start_date": "2026-01-23",
+  "end_date": "2026-06-01",
+  "output_directories": {
+    "daily_diary": "daily-diary",
+    "summaries": "summaries",
+    "weekly_reports": "weekly-reports"
+  },
+  "technology_stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "SQLAlchemy",
+    "Redis",
+    "Celery",
+    "Pytest",
+    "Docker",
+    "Postman",
+    "Grafana",
+    "Shopify Admin API",
+    "NetSuite REST API",
+    "OpenAPI"
+  ],
+  "phases": [
+    {
+      "name": "Project Understanding",
+      "week_start": 1,
+      "week_end": 3,
+      "goals": [
+        "Requirement gathering",
+        "Architecture understanding",
+        "Environment setup",
+        "Code and database review"
+      ]
+    },
+    {
+      "name": "Core Development",
+      "week_start": 4,
+      "week_end": 10,
+      "goals": [
+        "Inventory modules",
+        "Product management",
+        "REST APIs",
+        "Database implementation"
+      ]
+    },
+    {
+      "name": "Integration Development",
+      "week_start": 11,
+      "week_end": 15,
+      "goals": [
+        "Shopify integration",
+        "NetSuite integration",
+        "Inventory and order synchronization",
+        "Webhook handling"
+      ]
+    },
+    {
+      "name": "Testing & Optimization",
+      "week_start": 16,
+      "week_end": 18,
+      "goals": [
+        "Bug fixing",
+        "Performance optimization",
+        "Regression testing",
+        "Production readiness"
+      ]
+    },
+    {
+      "name": "Finalization",
+      "week_start": 19,
+      "week_end": 19,
+      "goals": [
+        "Documentation",
+        "Stabilization",
+        "Final enhancements",
+        "Deployment support"
+      ]
+    }
+  ]
+}
